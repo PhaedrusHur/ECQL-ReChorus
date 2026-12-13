@@ -1,0 +1,49 @@
+Namespace(model_name='Caser', model_mode='')
+--------------------------------------------- BEGIN: 2026-12-13 03:34:10 ---------------------------------------------
+
+===================================
+ Arguments          | Values       
+===================================
+ L                  | 4           
+ batch_size         | 512         
+ data_appendix      |             
+ dataset            | MovieLens_1M
+ dropout            | 0           
+ early_stop         | 3           
+ emb_size           | 64          
+ epoch              | 12          
+ eval_batch_size    | 256         
+ gpu                | 0           
+ history_max        | 20          
+ l2                 | 0.0001      
+ lr                 | 0.001       
+ main_metric        |             
+ num_horizon        | 16          
+ num_neg            | 3           
+ num_vertical       | 8           
+ num_workers        | 0           
+ optimizer          | Adam        
+ random_seed        | 0           
+ save_final_results | 1           
+ test_all           | 0           
+ topk               | 5,10,20     
+===================================
+Device: cpu
+Load corpus from data/MovieLens_1M\SeqReader.pkl
+#params: 641832
+Caser(
+  (u_embeddings): Embedding(6033, 64)
+  (i_embeddings): Embedding(3126, 64, padding_idx=0)
+  (conv_h): ModuleList(
+    (0): Conv2d(1, 16, kernel_size=(1, 64), stride=(1, 1))
+    (1): Conv2d(1, 16, kernel_size=(2, 64), stride=(1, 1))
+    (2): Conv2d(1, 16, kernel_size=(3, 64), stride=(1, 1))
+    (3): Conv2d(1, 16, kernel_size=(4, 64), stride=(1, 1))
+  )
+  (conv_v): Conv2d(1, 8, kernel_size=(20, 1), stride=(1, 1))
+  (fc): Linear(in_features=576, out_features=64, bias=True)
+  (out): Linear(in_features=128, out_features=64, bias=True)
+)
+Prepare dev:   0%|          | 0/2589 [00:00<?, ?it/s]                                                     Prepare test:   0%|          | 0/2877 [00:00<?, ?it/s]                                                      Predict:   0%|                                                               | 0/12 [00:00<?, ?it/s]                                                                                                    Test Before Training: (HR@5:0.0441,NDCG@5:0.0262,HR@10:0.1032,NDCG@10:0.0451,HR@20:0.1873,NDCG@20:0.0661)
+Optimizer: Adam
+ot:Optimizer: Adam

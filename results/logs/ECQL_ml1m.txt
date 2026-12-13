@@ -1,0 +1,96 @@
+INFO:root:Namespace(model_name='ECQL', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-13 03:34:32 ---------------------------------------------
+INFO:root:
+===================================
+ Arguments          | Values       
+===================================
+ batch_size         | 512         
+ cql_alpha          | 0.05        
+ data_appendix      |             
+ dataset            | MovieLens_1M
+ dropout            | 0           
+ early_stop         | 3           
+ emb_size           | 64          
+ encoder            | sasrec      
+ epoch              | 12          
+ eval_batch_size    | 256         
+ evi_weight         | 0.05        
+ gpu                | 0           
+ hidden_size        | 64          
+ history_max        | 20          
+ l2                 | 0           
+ lambda_u           | 0.05        
+ lr                 | 0.001       
+ main_metric        |             
+ num_heads          | 2           
+ num_layers         | 2           
+ num_neg            | 3           
+ num_rating         | 5           
+ num_workers        | 0           
+ optimizer          | Adam        
+ random_seed        | 0           
+ rating_scale       | 0.2         
+ save_final_results | 1           
+ test_all           | 0           
+ topk               | 5,10,20,50  
+ use_conservative   | 1           
+ use_dot            | 1           
+ use_evidential     | 1           
+===================================
+INFO:root:Device: cpu
+INFO:root:Load corpus from data/MovieLens_1M\SeqReader.pkl
+INFO:root:#params: 264581
+INFO:root:ECQL(
+  (i_embeddings): Embedding(3126, 64)
+  (p_embeddings): Embedding(21, 64)
+  (transformer_block): ModuleList(
+    (0-1): 2 x TransformerLayer(
+      (masked_attn_head): MultiHeadAttention(
+        (q_linear): Linear(in_features=64, out_features=64, bias=True)
+        (k_linear): Linear(in_features=64, out_features=64, bias=True)
+        (v_linear): Linear(in_features=64, out_features=64, bias=True)
+      )
+      (layer_norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True, bias=True)
+      (dropout1): Dropout(p=0, inplace=False)
+      (linear1): Linear(in_features=64, out_features=64, bias=True)
+      (linear2): Linear(in_features=64, out_features=64, bias=True)
+      (layer_norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True, bias=True)
+      (dropout2): Dropout(p=0, inplace=False)
+    )
+  )
+  (action_mu): Linear(in_features=64, out_features=64, bias=True)
+  (action_logstd): Linear(in_features=64, out_features=64, bias=True)
+  (behaviour_proj): Linear(in_features=64, out_features=64, bias=True)
+  (evidence_net): Sequential(
+    (0): Linear(in_features=128, out_features=64, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=64, out_features=5, bias=True)
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0528,NDCG@5:0.0306,HR@10:0.1032,NDCG@10:0.0465,HR@20:0.1974,NDCG@20:0.0701,HR@50:0.5064,NDCG@50:0.1304)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.4330 [94.3 s]	dev=(HR@5:0.4299,NDCG@5:0.2934) [0.3 s] *
+INFO:root:Epoch 2     loss=0.3381 [91.7 s]	dev=(HR@5:0.4724,NDCG@5:0.3257) [0.2 s] *
+INFO:root:Epoch 3     loss=0.3038 [91.6 s]	dev=(HR@5:0.4940,NDCG@5:0.3393) [0.3 s] *
+INFO:root:Epoch 4     loss=0.2845 [93.2 s]	dev=(HR@5:0.4986,NDCG@5:0.3486) [0.3 s] *
+INFO:root:Epoch 5     loss=0.2697 [92.6 s]	dev=(HR@5:0.4998,NDCG@5:0.3530) [0.3 s] *
+INFO:root:Epoch 6     loss=0.2592 [91.7 s]	dev=(HR@5:0.5133,NDCG@5:0.3647) [0.3 s] *
+INFO:root:Epoch 7     loss=0.2508 [91.7 s]	dev=(HR@5:0.5249,NDCG@5:0.3686) [0.2 s] *
+INFO:root:Epoch 8     loss=0.2446 [90.2 s]	dev=(HR@5:0.5226,NDCG@5:0.3688) [0.3 s] *
+INFO:root:Epoch 9     loss=0.2391 [91.3 s]	dev=(HR@5:0.5265,NDCG@5:0.3752) [0.2 s] *
+INFO:root:Epoch 10    loss=0.2341 [91.0 s]	dev=(HR@5:0.5307,NDCG@5:0.3758) [0.2 s] *
+INFO:root:Epoch 11    loss=0.2300 [91.0 s]	dev=(HR@5:0.5257,NDCG@5:0.3784) [0.2 s] *
+INFO:root:Epoch 12    loss=0.2265 [90.7 s]	dev=(HR@5:0.5249,NDCG@5:0.3774) [0.2 s]
+INFO:root:
+Best Iter(dev)=   11	 dev=(HR@5:0.5257,NDCG@5:0.3784) [1104.2 s] 
+INFO:root:Load model from ../results/models/ECQLatt_ml1m.pt
+INFO:root:
+Dev  After Training: (HR@5:0.5257,NDCG@5:0.3784,HR@10:0.6786,NDCG@10:0.4282,HR@20:0.8223,NDCG@20:0.4645,HR@50:0.9502,NDCG@50:0.4901)
+INFO:root:
+Test After Training: (HR@5:0.5335,NDCG@5:0.3970,HR@10:0.6774,NDCG@10:0.4434,HR@20:0.8133,NDCG@20:0.4779,HR@50:0.9586,NDCG@50:0.5072)
+INFO:root:Saving top-100 recommendation results to: ../results/logs\ECQLatt_ml1m\rec-ECQL-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: ../results/logs\ECQLatt_ml1m\rec-ECQL-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-13 03:53:01 ---------------------------------------------

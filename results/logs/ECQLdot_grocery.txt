@@ -1,0 +1,136 @@
+INFO:root:Namespace(model_name='ECQL', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-13 02:19:11 ---------------------------------------------
+INFO:root:
+===========================================
+ Arguments          | Values               
+===========================================
+ batch_size         | 256                 
+ cql_alpha          | 0.1                 
+ data_appendix      |                     
+ dataset            | Grocery_and_Gourm...
+ dropout            | 0                   
+ early_stop         | 5                   
+ emb_size           | 64                  
+ epoch              | 20                  
+ eval_batch_size    | 256                 
+ evi_weight         | 0.1                 
+ gpu                | 0                   
+ hidden_size        | 64                  
+ history_max        | 20                  
+ l2                 | 0                   
+ lambda_u           | 0.05                
+ lr                 | 0.001               
+ main_metric        |                     
+ num_neg            | 3                   
+ num_rating         | 5                   
+ num_workers        | 0                   
+ optimizer          | Adam                
+ random_seed        | 0                   
+ save_final_results | 1                   
+ test_all           | 0                   
+ topk               | 5,10,20,50          
+ use_conservative   | 1                   
+ use_dot            | 1                   
+ use_evidential     | 1                   
+===========================================
+INFO:root:Device: cpu
+INFO:root:Load corpus from data/Grocery_and_Gourmet_Food\SeqReader.pkl
+INFO:root:#params: 603717
+INFO:root:ECQL(
+  (i_embeddings): Embedding(8714, 64)
+  (rnn): GRU(64, 64, batch_first=True)
+  (action_mu): Linear(in_features=64, out_features=64, bias=True)
+  (action_logstd): Linear(in_features=64, out_features=64, bias=True)
+  (behaviour_proj): Linear(in_features=64, out_features=64, bias=True)
+  (evidence_net): Sequential(
+    (0): Linear(in_features=128, out_features=64, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=64, out_features=5, bias=True)
+  )
+)
+INFO:root:Namespace(model_name='ECQL', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-13 02:19:25 ---------------------------------------------
+INFO:root:
+===========================================
+ Arguments          | Values               
+===========================================
+ batch_size         | 256                 
+ cql_alpha          | 0.1                 
+ data_appendix      |                     
+ dataset            | Grocery_and_Gourm...
+ dropout            | 0                   
+ early_stop         | 5                   
+ emb_size           | 64                  
+ epoch              | 20                  
+ eval_batch_size    | 256                 
+ evi_weight         | 0.1                 
+ gpu                | 0                   
+ hidden_size        | 64                  
+ history_max        | 20                  
+ l2                 | 0                   
+ lambda_u           | 0.05                
+ lr                 | 0.001               
+ main_metric        |                     
+ num_neg            | 3                   
+ num_rating         | 5                   
+ num_workers        | 0                   
+ optimizer          | Adam                
+ random_seed        | 0                   
+ save_final_results | 1                   
+ test_all           | 0                   
+ topk               | 5,10,20,50          
+ use_conservative   | 1                   
+ use_dot            | 1                   
+ use_evidential     | 1                   
+===========================================
+INFO:root:Device: cpu
+INFO:root:Load corpus from data/Grocery_and_Gourmet_Food\SeqReader.pkl
+INFO:root:#params: 603717
+INFO:root:ECQL(
+  (i_embeddings): Embedding(8714, 64)
+  (rnn): GRU(64, 64, batch_first=True)
+  (action_mu): Linear(in_features=64, out_features=64, bias=True)
+  (action_logstd): Linear(in_features=64, out_features=64, bias=True)
+  (behaviour_proj): Linear(in_features=64, out_features=64, bias=True)
+  (evidence_net): Sequential(
+    (0): Linear(in_features=128, out_features=64, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=64, out_features=5, bias=True)
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0505,NDCG@5:0.0291,HR@10:0.0965,NDCG@10:0.0438,HR@20:0.1970,NDCG@20:0.0689,HR@50:0.5101,NDCG@50:0.1300)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.5730 [17.3 s]	dev=(HR@5:0.2809,NDCG@5:0.1842) [1.1 s] *
+INFO:root:Epoch 2     loss=0.5067 [14.5 s]	dev=(HR@5:0.3406,NDCG@5:0.2291) [1.2 s] *
+INFO:root:Epoch 3     loss=0.4861 [14.6 s]	dev=(HR@5:0.3549,NDCG@5:0.2422) [1.2 s] *
+INFO:root:Epoch 4     loss=0.4706 [14.8 s]	dev=(HR@5:0.3842,NDCG@5:0.2666) [1.1 s] *
+INFO:root:Epoch 5     loss=0.4497 [14.7 s]	dev=(HR@5:0.3967,NDCG@5:0.2784) [1.1 s] *
+INFO:root:Epoch 6     loss=0.4321 [14.7 s]	dev=(HR@5:0.4062,NDCG@5:0.2872) [1.2 s] *
+INFO:root:Epoch 7     loss=0.4170 [15.1 s]	dev=(HR@5:0.4101,NDCG@5:0.2925) [1.2 s] *
+INFO:root:Epoch 8     loss=0.4038 [14.9 s]	dev=(HR@5:0.4124,NDCG@5:0.2962) [1.3 s] *
+INFO:root:Epoch 9     loss=0.3889 [14.9 s]	dev=(HR@5:0.4201,NDCG@5:0.3021) [1.2 s] *
+INFO:root:Epoch 10    loss=0.3767 [14.7 s]	dev=(HR@5:0.4238,NDCG@5:0.3072) [1.2 s] *
+INFO:root:Epoch 11    loss=0.3654 [14.9 s]	dev=(HR@5:0.4229,NDCG@5:0.3078) [1.2 s] *
+INFO:root:Epoch 12    loss=0.3541 [14.7 s]	dev=(HR@5:0.4237,NDCG@5:0.3101) [1.2 s] *
+INFO:root:Epoch 13    loss=0.3437 [15.3 s]	dev=(HR@5:0.4210,NDCG@5:0.3130) [1.2 s] *
+INFO:root:Epoch 14    loss=0.3335 [14.7 s]	dev=(HR@5:0.4233,NDCG@5:0.3145) [1.2 s] *
+INFO:root:Epoch 15    loss=0.3218 [14.5 s]	dev=(HR@5:0.4215,NDCG@5:0.3159) [1.2 s] *
+INFO:root:Epoch 16    loss=0.3125 [14.8 s]	dev=(HR@5:0.4246,NDCG@5:0.3188) [1.1 s] *
+INFO:root:Epoch 17    loss=0.3023 [14.6 s]	dev=(HR@5:0.4171,NDCG@5:0.3136) [1.2 s]
+INFO:root:Epoch 18    loss=0.2937 [14.6 s]	dev=(HR@5:0.4199,NDCG@5:0.3165) [1.2 s]
+INFO:root:Epoch 19    loss=0.2855 [14.4 s]	dev=(HR@5:0.4195,NDCG@5:0.3186) [1.2 s]
+INFO:root:Epoch 20    loss=0.2785 [14.5 s]	dev=(HR@5:0.4164,NDCG@5:0.3157) [1.2 s]
+INFO:root:Early stop at 20 based on dev result.
+INFO:root:
+Best Iter(dev)=   16	 dev=(HR@5:0.4246,NDCG@5:0.3188) [320.9 s] 
+INFO:root:Load model from ../results/models/ECQLdot_grocery.pt
+INFO:root:
+Dev  After Training: (HR@5:0.4246,NDCG@5:0.3188,HR@10:0.5206,NDCG@10:0.3498,HR@20:0.6281,NDCG@20:0.3768,HR@50:0.8219,NDCG@50:0.4152)
+INFO:root:
+Test After Training: (HR@5:0.3822,NDCG@5:0.2770,HR@10:0.4807,NDCG@10:0.3088,HR@20:0.5912,NDCG@20:0.3366,HR@50:0.8031,NDCG@50:0.3786)
+INFO:root:Saving top-100 recommendation results to: ../results/logs\ECQLdot_grocery\rec-ECQL-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: ../results/logs\ECQLdot_grocery\rec-ECQL-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-13 02:25:01 ---------------------------------------------

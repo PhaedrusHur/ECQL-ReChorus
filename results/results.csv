@@ -1,0 +1,12 @@
+tag,stage,model,dataset,epoch,time_s,NDCG@5,HR@5,NDCG@10,HR@10,NDCG@20,HR@20
+GRU4Rec_grocery,grocery_main,GRU4Rec,Grocery_and_Gourmet_Food,20,292.9,0.2878,0.3947,0.3214,0.4983,0.3509,0.6157
+SASRec_grocery,grocery_main,SASRec,Grocery_and_Gourmet_Food,4,173.8,0.2968,0.3951,0.3263,0.4863,0.3543,0.5976
+Caser_grocery,grocery_main,Caser,Grocery_and_Gourmet_Food,20,325.6,0.2791,0.3891,0.3129,0.4935,0.3424,0.6111
+ECQL_grocery,grocery_main,ECQL,Grocery_and_Gourmet_Food,19,348.4,0.2914,0.4034,0.325,0.5069,0.3539,0.6215
+ECQL_ml1m,ml1m_main,ECQL,MovieLens_1M,11,1104.2,0.397,0.5335,0.4434,0.6774,0.4779,0.8133
+GRU4Rec_ml1m,ml1m_main,GRU4Rec,MovieLens_1M,12,993.2,0.3588,0.4964,0.4107,0.658,0.4462,0.7981
+SASRec_ml1m,ml1m_main,SASRec,MovieLens_1M,7,748.2,0.3996,0.5377,0.4443,0.6761,0.4788,0.812
+ECQL_noEvi_grocery,grocery_ablation,ECQL_noEvi,Grocery_and_Gourmet_Food,19,346.8,0.291,0.4033,0.3248,0.5073,0.3538,0.6226
+ECQL_noCons_grocery,grocery_ablation,ECQL_noCons,Grocery_and_Gourmet_Food,19,350.0,0.289,0.397,0.3208,0.495,0.3512,0.6158
+ECQL_lam002_grocery,grocery_ablation,ECQL_lam002,Grocery_and_Gourmet_Food,19,345.2,0.2914,0.4033,0.325,0.5069,0.3539,0.6216
+ECQL_lam01_grocery,grocery_ablation,ECQL_lam01,Grocery_and_Gourmet_Food,19,346.2,0.2913,0.4036,0.3248,0.5068,0.3537,0.6212

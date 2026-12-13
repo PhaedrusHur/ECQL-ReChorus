@@ -1,0 +1,19 @@
+# Python / cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+pylibs/
+wheels/
+tmp/
+
+# local experiment artifacts
+log/
+model/
+data_raw/
+results/models/
+results/logs/**/rec-*.csv
+
+# OS
+Thumbs.db
+.DS_Store
